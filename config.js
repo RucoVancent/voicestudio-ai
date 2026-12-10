@@ -1,7 +1,6 @@
-// Public frontend configuration only.
-// Never put TTS_API_KEY, TURNSTILE_SECRET_KEY, HF_TOKEN, or NGROK_AUTHTOKEN here.
+
 window.VOICESTUDIO_CONFIG = {
-  API_BASE_URL: "https://YOUR-WORKER.YOUR-SUBDOMAIN.workers.dev",
-  TURNSTILE_SITE_KEY: "PASTE_TURNSTILE_SITE_KEY_HERE",
+  API_BASE_URL: "https://voicestudio-ai.fgfgfg567-file1.workers.dev",
+  TURNSTILE_SITE_KEY: "0x4AAAAAAGowwqWX-v-MpVyR",
   MAX_CHARS: 2000
 };
