@@ -1,0 +1,18 @@
+# Copy this file to wrangler.toml and replace the example values.
+name = "voicestudio-tts-gateway"
+main = "worker.js"
+compatibility_date = "2026-12-10"
+workers_dev = true
+
+[vars]
+TTS_API_URL = "https://YOUR-NGROK-API-DOMAIN"
+ALLOWED_ORIGIN = "https://rucovancent.github.io"
+TURNSTILE_HOSTNAME = "rucovancent.github.io"
+
+[[ratelimits]]
+name = "TTS_RATE_LIMITER"
+namespace_id = "1001"
+
+[ratelimits.simple]
+limit = 3
+period = 60

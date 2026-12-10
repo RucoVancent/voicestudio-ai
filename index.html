@@ -1,251 +1,332 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VoiceStudio AI</title>
-<style>
-:root {
-  --bg:#0b0c10;
-  --panel:#13151b;
-  --panel2:#1b1e26;
-  --border:#292d38;
-  --text:#f3f4f6;
-  --muted:#969ba9;
-  --accent:#a78bfa;
-  --accent2:#8b5cf6;
-}
-*{box-sizing:border-box}
-body{
-  margin:0;background:var(--bg);color:var(--text);
-  font-family:Inter,system-ui,Arial,sans-serif;
-}
-.app{display:flex;min-height:100vh}
-.sidebar{
-  width:238px;flex-shrink:0;padding:25px 17px;
-  border-right:1px solid var(--border);
-  background:#101116;
-}
-.logo{font-size:21px;font-weight:750;margin-bottom:40px}
-.logo span{color:var(--accent)}
-.section-label{
-  color:#777d8b;font-size:10px;letter-spacing:1.5px;
-  margin:26px 10px 12px;font-weight:700;
-}
-.nav{
-  display:flex;align-items:center;gap:12px;
-  padding:12px;border-radius:9px;
-  color:var(--muted);font-size:13px;
-  margin:4px 0;cursor:pointer;
-}
-.nav.active{background:#272233;color:#d6c7ff}
-.nav:hover{background:#20222a}
-.sidebar-bottom{
-  position:sticky;top:90vh;margin-top:70px;
-  color:var(--muted);font-size:12px;
-}
-.main{flex:1;min-width:0}
-.topbar{
-  height:75px;border-bottom:1px solid var(--border);
-  display:flex;align-items:center;justify-content:space-between;
-  padding:0 35px;
-}
-.top-title{font-size:14px;font-weight:650}
-.status{
-  font-size:11px;color:#fbbf24;
-  border:1px solid #5b4822;padding:7px 11px;
-  border-radius:20px;background:#211b10;
-}
-.content{max-width:1250px;margin:auto;padding:42px 35px}
-.heading{margin-bottom:28px}
-.heading h1{font-size:27px;margin:0 0 9px}
-.heading p{font-size:13px;color:var(--muted);margin:0}
-.workspace{
-  display:grid;grid-template-columns:minmax(0,1fr) 290px;
-  gap:20px;align-items:start;
-}
-.card{
-  background:var(--panel);border:1px solid var(--border);
-  border-radius:14px;padding:22px;margin-bottom:18px;
-}
-.card-title{font-size:14px;font-weight:650;margin-bottom:17px}
-textarea{
-  width:100%;height:230px;resize:vertical;
-  background:var(--panel2);border:1px solid var(--border);
-  border-radius:10px;padding:17px;color:var(--text);
-  font:14px/1.8 inherit;outline:none;
-}
-textarea:focus{border-color:var(--accent)}
-.counter{
-  text-align:right;color:var(--muted);
-  font-size:11px;margin-top:9px;
-}
-.field{margin-bottom:21px}
-.field label{
-  display:block;color:var(--muted);
-  font-size:11px;margin-bottom:9px;
-}
-select{
-  width:100%;padding:12px;
-  background:var(--panel2);border:1px solid var(--border);
-  border-radius:8px;color:var(--text);font-size:13px;
-}
-input[type=range]{width:100%;accent-color:var(--accent)}
-.range-value{float:right;color:var(--accent)}
-.generate{
-  width:100%;padding:15px;border:0;border-radius:9px;
-  background:#7254bc;color:white;font-weight:700;
-  font-size:13px;cursor:not-allowed;opacity:.65;
-}
-.note{font-size:11px;color:var(--muted);line-height:1.7;margin-top:12px}
-.voice{
-  display:flex;align-items:center;gap:12px;
-  padding:13px;background:var(--panel2);
-  border:1px solid var(--accent2);border-radius:10px;
-  margin-bottom:10px;
-}
-.avatar{
-  width:38px;height:38px;border-radius:50%;
-  display:grid;place-items:center;background:#302744;
-  color:#d6c7ff;font-size:17px;
-}
-.voice-info{flex:1;min-width:0}
-.voice-info strong{font-size:12px;display:block}
-.voice-info small{font-size:10px;color:var(--muted)}
-.selected{font-size:10px;color:#c4b5fd}
-.voice-pending{
-  opacity:.5;border:1px solid var(--border);
-  display:flex;align-items:center;gap:12px;
-  padding:13px;border-radius:10px;
-}
-.badge{
-  font-size:10px;padding:5px 8px;
-  border-radius:12px;background:#252b22;color:#a3e6a3;
-}
-.footer{color:#737887;font-size:11px;text-align:center;margin-top:35px}
-@media(max-width:850px){
-  .sidebar{width:65px;padding:20px 8px}
-  .logo{font-size:0;text-align:center}
-  .logo span{font-size:22px}
-  .nav{justify-content:center;font-size:0;padding:13px 5px}
-  .section-label,.sidebar-bottom{display:none}
-  .workspace{grid-template-columns:1fr}
-  .topbar{padding:0 18px}
-  .content{padding:28px 17px}
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0c10">
+  <title>VoiceStudio AI</title>
+  <link rel="preconnect" href="https://challenges.cloudflare.com">
+  <style>
+    :root {
+      --bg: #0b0c10;
+      --panel: #13151b;
+      --panel2: #1b1e26;
+      --border: #292d38;
+      --text: #f3f4f6;
+      --muted: #969ba9;
+      --accent: #a78bfa;
+      --accent2: #8b5cf6;
+      --green: #86efac;
+      --red: #fca5a5;
+      --yellow: #fcd34d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, system-ui, Arial, sans-serif;
+    }
+    button, textarea, select, input { font: inherit; }
+    .app { display: flex; min-height: 100vh; }
+    .sidebar {
+      width: 238px;
+      flex-shrink: 0;
+      padding: 25px 17px;
+      border-right: 1px solid var(--border);
+      background: #101116;
+    }
+    .logo { font-size: 21px; font-weight: 750; margin-bottom: 40px; }
+    .logo span { color: var(--accent); }
+    .section-label {
+      color: #777d8b;
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      margin: 26px 10px 12px;
+      font-weight: 700;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 9px;
+      color: var(--muted);
+      font-size: 13px;
+      margin: 4px 0;
+    }
+    .nav.active { background: #272233; color: #d6c7ff; }
+    .sidebar-bottom { margin-top: 70px; color: var(--muted); font-size: 12px; }
+    .main { flex: 1; min-width: 0; }
+    .topbar {
+      min-height: 75px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 35px;
+    }
+    .top-title { font-size: 14px; font-weight: 650; }
+    .status {
+      font-size: 11px;
+      color: var(--yellow);
+      border: 1px solid #5b4822;
+      padding: 7px 11px;
+      border-radius: 20px;
+      background: #211b10;
+      white-space: nowrap;
+    }
+    .status.online { color: var(--green); border-color: #28583d; background: #102318; }
+    .status.offline { color: var(--red); border-color: #663434; background: #291414; }
+    .content { max-width: 1250px; margin: auto; padding: 42px 35px; }
+    .heading { margin-bottom: 28px; }
+    .heading h1 { font-size: 27px; margin: 0 0 9px; }
+    .heading p { font-size: 13px; color: var(--muted); margin: 0; }
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 290px;
+      gap: 20px;
+      align-items: start;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 18px;
+      min-width: 0;
+    }
+    .card-title { font-size: 14px; font-weight: 650; margin-bottom: 17px; }
+    textarea {
+      width: 100%;
+      min-height: 230px;
+      resize: vertical;
+      background: var(--panel2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 17px;
+      color: var(--text);
+      font: 14px/1.8 Inter, system-ui, Arial, sans-serif;
+      outline: none;
+    }
+    textarea:focus, select:focus { border-color: var(--accent); }
+    .counter { text-align: right; color: var(--muted); font-size: 11px; margin-top: 9px; }
+    .field { margin-bottom: 21px; }
+    .field label { display: block; color: var(--muted); font-size: 11px; margin-bottom: 9px; }
+    select {
+      width: 100%;
+      padding: 12px;
+      background: var(--panel2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font-size: 13px;
+    }
+    input[type=range] { width: 100%; accent-color: var(--accent); }
+    .range-value { float: right; color: var(--accent); }
+    .generate {
+      width: 100%;
+      padding: 15px;
+      border: 0;
+      border-radius: 9px;
+      background: #7254bc;
+      color: white;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      transition: opacity .2s ease;
+    }
+    .generate:disabled { cursor: not-allowed; opacity: .5; }
+    .note { font-size: 11px; color: var(--muted); line-height: 1.7; margin-top: 12px; }
+    .voice {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px;
+      background: var(--panel2);
+      border: 1px solid var(--accent2);
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+    .avatar {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: #302744;
+      color: #d6c7ff;
+      font-size: 17px;
+    }
+    .voice-info { flex: 1; min-width: 0; }
+    .voice-info strong { font-size: 12px; display: block; }
+    .voice-info small { font-size: 10px; color: var(--muted); }
+    .selected { font-size: 10px; color: #c4b5fd; }
+    .voice-pending {
+      opacity: .5;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px;
+      border-radius: 10px;
+    }
+    .message {
+      display: none;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 11px 13px;
+      margin-top: 13px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+    .message.show { display: block; }
+    .message.error { color: var(--red); border-color: #663434; background: #211313; }
+    .message.success { color: var(--green); border-color: #28583d; background: #102318; }
+    .audio-player { width: 100%; margin: 8px 0 14px; }
+    .download {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      color: #fff;
+      background: #302744;
+      border: 1px solid #5d4a86;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 650;
+    }
+    .download:hover { background: #3b3154; }
+    .turnstile-wrap { margin: 12px 0 16px; min-height: 65px; }
+    .footer { color: #737887; font-size: 11px; text-align: center; margin-top: 35px; }
+    [hidden] { display: none !important; }
+    @media (max-width: 850px) {
+      .sidebar { width: 65px; padding: 20px 8px; }
+      .logo { font-size: 0; text-align: center; }
+      .logo span { font-size: 22px; }
+      .nav { justify-content: center; font-size: 0; padding: 13px 5px; }
+      .section-label, .sidebar-bottom { display: none; }
+      .workspace { grid-template-columns: 1fr; }
+      .topbar { padding: 16px 18px; }
+      .content { padding: 28px 17px; }
+    }
+    @media (max-width: 480px) {
+      .topbar { align-items: flex-start; flex-direction: column; }
+      .heading h1 { font-size: 24px; }
+      .card { padding: 17px; }
+    }
+  </style>
 </head>
 <body>
-<div class="app">
-  <aside class="sidebar">
-    <div class="logo">Voice<span>Studio</span> AI</div>
-    <div class="section-label">WORKSPACE</div>
-    <div class="nav active">◈ &nbsp; Text to Speech</div>
-    <div class="nav">♧ &nbsp; Voice Library</div>
-    <div class="nav">◷ &nbsp; History</div>
-    <div class="section-label">PREFERENCES</div>
-    <div class="nav">⚙ &nbsp; Settings</div>
-    <div class="sidebar-bottom">Personal Edition · Free</div>
-  </aside>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="logo">Voice<span>Studio</span> AI</div>
+      <div class="section-label">WORKSPACE</div>
+      <div class="nav active">&#9672; &nbsp; Text to Speech</div>
+      <div class="nav">&#9827; &nbsp; Voice Library</div>
+      <div class="nav">&#9719; &nbsp; History</div>
+      <div class="section-label">PREFERENCES</div>
+      <div class="nav">&#9881; &nbsp; Settings</div>
+      <div class="sidebar-bottom">Personal Edition</div>
+    </aside>
 
-  <main class="main">
-    <header class="topbar">
-      <div class="top-title">Text to Speech</div>
-      <div class="status">● Backend belum terhubung</div>
-    </header>
+    <main class="main">
+      <header class="topbar">
+        <div class="top-title">Text to Speech</div>
+        <div class="status" id="backendStatus">Checking backend...</div>
+      </header>
 
-    <div class="content">
-      <div class="heading">
-        <h1>Create your voice.</h1>
-        <p>Turn your text into natural Indonesian speech.</p>
-      </div>
+      <div class="content">
+        <div class="heading">
+          <h1>Create your voice.</h1>
+          <p>Turn your text into natural Indonesian speech.</p>
+        </div>
 
-      <div class="workspace">
-        <section>
-          <div class="card">
-            <div class="card-title">Text Input</div>
-            <textarea id="textInput"
-              placeholder="Tuliskan teks yang ingin kamu ubah menjadi suara...">Halo, selamat datang di VoiceStudio AI. Sekarang kamu bisa membuat suara bahasa Indonesia dengan pilihan suara yang natural.</textarea>
-            <div class="counter"><span id="count">0</span> characters</div>
-          </div>
-
-          <div class="card">
-            <div class="card-title">Voice Settings</div>
-            <div class="field">
-              <label>Language</label>
-              <select>
-                <option>Indonesian (Indonesia)</option>
-                <option disabled>English (Coming soon)</option>
-              </select>
+        <div class="workspace">
+          <section>
+            <div class="card">
+              <div class="card-title">Text Input</div>
+              <textarea id="textInput" maxlength="2000" placeholder="Tuliskan teks yang ingin kamu ubah menjadi suara...">Halo, selamat datang di VoiceStudio AI. Sekarang kamu bisa membuat suara bahasa Indonesia dengan pilihan suara yang natural.</textarea>
+              <div class="counter"><span id="count">0</span> / 2,000 characters</div>
             </div>
-            <div class="field">
-              <label>Speaking Speed <span class="range-value" id="speedValue">1.00x</span></label>
-              <input type="range" id="speed" min="0.7" max="1.3" step="0.05" value="1">
-            </div>
-            <div class="field">
-              <label>Expression <span class="range-value" id="expressionValue">0.50</span></label>
-              <input type="range" id="expression" min="0" max="1" step="0.05" value="0.5">
-            </div>
-            <button class="generate" disabled>Generate Speech — Backend belum terhubung</button>
-            <div class="note">AI Engine: Chatterbox Indonesian · GPU T4. Tombol generate akan diaktifkan setelah integrasi backend selesai.</div>
-          </div>
-        </section>
 
-        <aside>
-          <div class="card">
-            <div class="card-title">Voice Library</div>
-            <div class="voice">
-              <div class="avatar">♀</div>
-              <div class="voice-info">
-                <strong>Female Indonesia F1</strong>
-                <small>Indonesian · Custom Voice</small>
+            <div class="card">
+              <div class="card-title">Voice Settings</div>
+              <div class="field">
+                <label for="language">Language</label>
+                <select id="language">
+                  <option value="id">Indonesian (Indonesia)</option>
+                </select>
               </div>
-              <span class="selected">✓</span>
+              <div class="field">
+                <label for="speed">Preview Playback Speed <span class="range-value" id="speedValue">1.00x</span></label>
+                <input type="range" id="speed" min="0.7" max="1.3" step="0.05" value="1">
+                <div class="note">Pengaturan ini hanya memengaruhi kecepatan preview. File WAV yang diunduh tetap pada kecepatan asli.</div>
+              </div>
+              <div class="field">
+                <label for="expression">Expression <span class="range-value" id="expressionValue">0.55</span></label>
+                <input type="range" id="expression" min="0" max="1" step="0.05" value="0.55">
+              </div>
+              <div class="turnstile-wrap">
+                <div id="turnstile-container"></div>
+                <div class="note" id="turnstileNote">Complete verification before generating audio.</div>
+              </div>
+              <button class="generate" id="generateButton" disabled>Preparing connection...</button>
+              <div class="message" id="statusMessage" role="status" aria-live="polite"></div>
+              <div class="note">AI Engine: Chatterbox TTS Indonesian. Generation requires an active Google Colab GPU runtime.</div>
             </div>
-            <div class="voice-pending">
-              <div class="avatar">♂</div>
-              <div class="voice-info">
-                <strong>Male Voice</strong>
-                <small>Belum dikonfigurasi</small>
+
+            <div class="card" id="outputCard" hidden>
+              <div class="card-title">Generated Audio</div>
+              <audio class="audio-player" id="audioPlayer" controls></audio>
+              <a class="download" id="downloadLink" href="#" download="voicestudio-generated.wav">Download WAV</a>
+              <div class="note" id="audioMeta"></div>
+            </div>
+          </section>
+
+          <aside>
+            <div class="card">
+              <div class="card-title">Voice Library</div>
+              <div class="voice" id="femaleVoiceCard">
+                <div class="avatar">&#9792;</div>
+                <div class="voice-info">
+                  <strong>Female Indonesia F1</strong>
+                  <small id="femaleVoiceStatus">Checking voice profile...</small>
+                </div>
+                <span class="selected" id="femaleVoiceSelected">...</span>
+              </div>
+              <div class="voice-pending">
+                <div class="avatar">&#9794;</div>
+                <div class="voice-info">
+                  <strong>Male Voice</strong>
+                  <small>Belum dikonfigurasi</small>
+                </div>
               </div>
             </div>
-          </div>
 
-          <div class="card">
-            <div class="card-title">About VoiceStudio</div>
-            <div class="note">
-              Personal AI voice generation workspace.
-              Powered by Chatterbox TTS Indonesian.
-              <br><br>
-              No paid AI API required. Compute depends on your active runtime.
+            <div class="card">
+              <div class="card-title">About VoiceStudio</div>
+              <div class="note">
+                Personal AI voice generation workspace.<br>
+                Powered by Chatterbox TTS Indonesian.<br><br>
+                Frontend: GitHub Pages.<br>
+                API gateway: Cloudflare Workers.<br>
+                Compute: Google Colab GPU.
+              </div>
             </div>
-          </div>
-        </aside>
+          </aside>
+        </div>
+        <div class="footer">VoiceStudio AI - Personal Edition</div>
       </div>
-      <div class="footer">VoiceStudio AI · Personal Edition</div>
-    </div>
-  </main>
-</div>
+    </main>
+  </div>
 
-<script>
-const textInput = document.getElementById("textInput");
-const count = document.getElementById("count");
-const speed = document.getElementById("speed");
-const speedValue = document.getElementById("speedValue");
-const expression = document.getElementById("expression");
-const expressionValue = document.getElementById("expressionValue");
-
-function updateCount(){
-  count.textContent = textInput.value.length.toLocaleString("id-ID");
-}
-textInput.addEventListener("input", updateCount);
-speed.addEventListener("input", () => {
-  speedValue.textContent = Number(speed.value).toFixed(2) + "x";
-});
-expression.addEventListener("input", () => {
-  expressionValue.textContent = Number(expression.value).toFixed(2);
-});
-updateCount();
-</script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTurnstileLoad&render=explicit" async defer></script>
 </body>
 </html>
